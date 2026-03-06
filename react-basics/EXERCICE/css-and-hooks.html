@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exercices</title>
+    <style>
+        .on-button {
+            background-color: rgb(25, 135, 84);
+            color: white;
+            height: 30px;
+            border: none;
+            width: 50px;
+
+        }
+
+        .off-button {
+            background-color: rgb(220, 53, 69);
+            color: white;
+            height: 30px;
+            width: 50px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="js-container"></div>
+
+
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function App() {
+            const [button, setOn] = React.useState('ON');
+            const isButtonOn = button === 'ON';
+
+
+            return (
+                <>
+                    <button className={button === 'ON' ? 'on-button' : 'off-button'} onClick={() => setOn(isButtonOn ? 'OFF' : 'ON')}
+
+                    >{button}</button>
+                </>
+            )
+        }
+
+
+        const container = document.querySelector('.js-container');
+        const root = ReactDOM.createRoot(container)
+        root.render(<App />);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>explication</title>
+</head>
+
+<body>
+  <!--react is external library(code outside our computer that someone else wrote) that help us create websites easier 
+    using react to creat websites = load React & React-Dom (2 external libraries)
+    bable=js compiler (translate other languages into js)
+    jsx = js xml (can write html directly in our js code)
+ BABLE TRANSLATE JSX INTO JS BECAUSE BROWESR DO NOT UNDERSATND JSX  AND WE USE JSX IN REACT INSTEAD OF JS BECAUSE IS SIMPLER
+ components = a piece of the website
+    the componenet name must start with capital letter
+    <> </> this is fragment instead of div
+    <input placeholder="send a message to chabot" size=""/>size mean how many charcters can fit in this input 
+    every components function take one paramter called props(props is object and conatin all the attributes that we give to this componenet and props is short for properties)
+     {sender === 'user' && <img src="images/user.png" width="50" />} IS SHOTCUT
+      for if statement if the firsut value is true then the result will be the second value 
+      event handler = run a function when we interact with the wibsite
+      id:crypto.randomUUID() == generate a unique ID string 
+      state = data that is connected to the html when we update this data it will update the html
+        in raect we should not modify the data directly we should always creat a copy and then modify the copy
+         ...chatMessages = is spread operator (take a value of an array and then copies them into new array)
+         onChange={} runs a function  when we change the text insid an input element
+         event.target = give us the element we change it
+         IN REACT  we use state =save data that changes over time
+          React.useState(); return an array the first value is current data and the second is updator function
+          lifting the state up = moving the state up to an outer componenet , lets us share  states between multiple componenets
+          controlled inputs
+          value = change the text inside this input
+
+          in css    height: 1vh; = viewport height(the height of browser)
+          HOOKS = insert react features into our component (hooks start with the word "use" like useState , useEffect() = run some code after the component is created or updated)
+    // react run this function after componenet created or updated and the array controls when useEffect runs 
+    []= empty array only run once, after the coponent created
+      node = commande line let us run js code outside the browser
+      npm = node package manager (let us install external libraries (or packages )into our projects)
+
+create-vite(package)=help us set up a new React project
+npx =(npm + excute) let us install (create-vite) and run it in command line 
+exp npx create-vite@latest = (@ = use specific version of create-vite)
+ in public folder = contains files that should be available to the public (we can access them using url)
+
+ eslin= is tool tell us where is exactly  the problem in our code but we need install it first 
+ index.html =file contain all the html od our project
+ package-lock.json = file save all the version of the packages we install 
+ vite = tool that used to set up this project 
+ also help us build the website 
+ also create a server(server puts our website at a url)
+ 
+ import { useState } from 'react' = when we do not use // IN URL THAT MEAN THE package is in node-modules
+
+ any package we install is in node-modules
+ vite = lets us import any type of file like (css)
+
+ npm run  = tells the computer to look inside package.json for script section and run the command on the right side of dev(npm run dev)
+
+
+ -->
+
+
+</body>
+
+</html>
