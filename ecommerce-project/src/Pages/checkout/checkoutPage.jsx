@@ -3,6 +3,7 @@ import { CheckoutHeader } from './CheckoutHeader';
 
 export function CheckoutPage() {
 
+
     return (
         <>
             <title>Checkout</title>

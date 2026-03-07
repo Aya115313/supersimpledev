@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { HomePage } from './Pages/HomePage'
 import './App.css'
 import { Routes, Route } from 'react-router';
@@ -5,15 +6,23 @@ import { CheckoutPage } from './Pages/checkout/checkoutPage';
 import { OrdersPage } from './Pages/OrdersPage';
 import { TrackingPage } from './Pages/TrackingPage';
 import { NotFoundPage } from './Pages/NotFoundPage';
+import { useEffect, useState } from 'react';
 function App() {
+  const [cart, setCart] = useState([]);
+  useEffect(() => {
+    axios.get("/api/cart-items")
+      .then((response) => {
+        setCart(response.data)
+      });
+  }, [])
 
   return (
 
     <Routes>
-      <Route index element={<HomePage />} />
+      <Route index element={<HomePage cart={cart} />} />
       // this tell react that when we go to the url path / it's going to display our home page path='/' = it is like index
 
-      <Route path='checkout' element={<CheckoutPage />} />
+      <Route path='checkout' element={<CheckoutPage cart={cart} />} />
       <Route path='orders' element={<OrdersPage />} />
       <Route path='tracking' element={<TrackingPage />} />
       <Route path='*' element={<NotFoundPage />} />
