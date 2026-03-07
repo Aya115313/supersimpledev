@@ -1,7 +1,7 @@
 import { HomePage } from './Pages/HomePage'
 import './App.css'
 import { Routes, Route } from 'react-router';
-import { CheckoutPage } from './Pages/checkoutPage';
+import { CheckoutPage } from './Pages/checkout/checkoutPage';
 import { OrdersPage } from './Pages/OrdersPage';
 import { TrackingPage } from './Pages/TrackingPage';
 function App() {
