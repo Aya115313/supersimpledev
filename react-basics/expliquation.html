@@ -71,7 +71,17 @@ axios = cleaner way to make requests to the backend
 <base href="/">  WE USE IT IN index.HTML   = adds / in front of any relatives URLs
 
 Query parameter = lets us add additional info to our request like(("/api/cart-items?expand=product") in this will add the product detailes to the cart )
+ 
 
+ useEffect(() => {
+        const getHomeData = async () => {
+            const response = await axios.get("/api/products");
+            setProducts(response.data);
+
+        }
+            getHomeData();
+
+    }, [])  this is the suntax rules for using async fun inside useEffect
 
 -->
 
