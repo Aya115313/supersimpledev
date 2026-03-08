@@ -23,7 +23,7 @@ function App() {
       // this tell react that when we go to the url path / it's going to display our home page path='/' = it is like index
 
       <Route path='checkout' element={<CheckoutPage cart={cart} />} />
-      <Route path='orders' element={<OrdersPage />} />
+      <Route path='orders' element={<OrdersPage cart={cart} />} />
       <Route path='tracking' element={<TrackingPage />} />
       <Route path='*' element={<NotFoundPage />} />
 
