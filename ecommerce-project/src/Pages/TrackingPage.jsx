@@ -1,38 +1,40 @@
+import { useParams } from 'react-router';
+import axios from 'axios';
+import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
 import './TrackingPage.css'
+import { Header } from '../components/Header';
+export function TrackingPage({ cart }) {
+  const { orderId, productId } = useParams();
+  const [order, setOrder] = useState(null);
 
-export function TrackingPage() {
+  useEffect(() => {
+    const fetchTrackingData = async () => {
+      const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+      setOrder(response.data);
+    };
+
+    fetchTrackingData();
+  }, [orderId]);
+
+  if (!order) {
+    return null;
+  }
+
+  const orderProduct = order.products.find((orderProduct) => {
+    return orderProduct.productId === productId;
+  });
   return (
+
     <>
+
       <title>Tracking</title>
-      <div class="header">
-        <div class="left-section">
-          <a href="/" class="header-link">
-            <img class="logo" src="images/logo-white.png" />
-            <img class="mobile-logo" src="images/mobile-logo-white.png" />
-          </a>
-        </div>
 
-        <div class="middle-section">
-          <input class="search-bar" type="text" placeholder="Search" />
+      <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
 
-          <button class="search-button">
-            <img class="search-icon" src="images/icons/search-icon.png" />
-          </button>
-        </div>
+      <Header cart={cart} />
 
-        <div class="right-section">
-          <a class="orders-link header-link" href="/orders">
 
-            <span class="orders-text">Orders</span>
-          </a>
-
-          <a class="cart-link header-link" href="/checkout">
-            <img class="cart-icon" src="images/icons/cart-icon.png" />
-            <div class="cart-quantity">3</div>
-            <div class="cart-text">Cart</div>
-          </a>
-        </div>
-      </div>
 
       <div class="tracking-page">
         <div class="order-tracking">
@@ -41,18 +43,18 @@ export function TrackingPage() {
           </a>
 
           <div class="delivery-date">
-            Arriving on Monday, June 13
+            Arriving on {dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
           </div>
 
           <div class="product-info">
-            Black and Gray Athletic Cotton Socks - 6 Pairs
+            {orderProduct.product.name}
           </div>
 
           <div class="product-info">
-            Quantity: 1
+            Quantity:  {orderProduct.quantity}
           </div>
 
-          <img class="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+          <img class="product-image" src={orderProduct.product.image} />
 
           <div class="progress-labels-container">
             <div class="progress-label">
