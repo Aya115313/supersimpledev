@@ -9,19 +9,19 @@ import { NotFoundPage } from './Pages/NotFoundPage';
 import { useEffect, useState } from 'react';
 function App() {
   const [cart, setCart] = useState([]);
-  useEffect(() => {
-    const fetchAppData = async () => {
-      const response = await axios.get("/api/cart-items?expand=product");
-      setCart(response.data)
+  const loadCart = async () => {
+    const response = await axios.get("/api/cart-items?expand=product");
+    setCart(response.data)
 
-    }
-    fetchAppData();
+  }
+  useEffect(() => {
+    loadCart();
   }, [])
 
   return (
 
     <Routes>
-      <Route index element={<HomePage cart={cart} />} />
+      <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
       // this tell react that when we go to the url path / it's going to display our home page path='/' = it is like index
 
       <Route path='checkout' element={<CheckoutPage cart={cart} />} />

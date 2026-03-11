@@ -86,6 +86,22 @@ Query parameter = lets us add additional info to our request like(("/api/cart-it
 
 
     data mutation = update data in backend
+axios.post = create data in the backend
+axios.get= get data from backend
+
+
+
+
+onChange={ (event)=>{} in this case event contain the details about the event 
+
+ <select value ={quantity} onChange={
+                                (event)=>{
+                                   const quantitySelected = Number(event.target.value);
+                                    setQuantity(quantitySelected) 
+                                }
+                            }> 
+this is called controlled input                             
+
 
 -->
 
