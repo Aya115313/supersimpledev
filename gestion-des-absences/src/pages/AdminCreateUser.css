@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.app-container {
+
+    display: flex;
+    flex-direction: row;
+
+    min-height: 100vh;
+
+
+
+
+
+
+}
+
+
+
+.content {
+    background-color: white;
+    flex: 1;
+    color: black;
+
+}
