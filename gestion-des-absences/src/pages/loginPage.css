@@ -1,7 +1,7 @@
 .login-page {
-    height: 450px;
+    height: 500px;
 
-    width: 330px;
+    width: 450px;
     margin: 50px auto 0;
 
     border: 1px solid;
@@ -9,7 +9,8 @@
     color: #001B4DB2;
     text-align: center;
 
-    padding: 20px;
+    padding: 15px;
+    padding-left: 30px;
 
 }
 
@@ -22,7 +23,7 @@
 
 .esi-title {
     color: #001B4D;
-    margin: -30px 0 5px 0;
+    margin: -1px 0 0 0;
 }
 
 .Title {
@@ -30,26 +31,32 @@
     margin: 0 0 20px 0;
 }
 
-.text,
+
+
+.text {
+    text-align: left;
+    display: block;
+    margin-bottom: 3px;
+
+    font-size: 15PX;
+    font-weight: bold;
+    width: 280px;
+
+}
+
 .input-wrapper {
     text-align: left;
     display: block;
-    margin-bottom: 5px;
-}
+    margin-bottom: 3px;
 
-.text {
-    font-size: 13PX;
-    font-weight: bold;
-}
-
-.input-wrapper {
     position: relative;
-    width: 80%;
+
 
 }
+
 
 .input-wrapper input {
-    color: #93b0d9;
+
     width: 100%;
     text-align: left;
     padding-left: 20px;
@@ -72,8 +79,8 @@
 
 .lock-icon {
     position: absolute;
-    left: 5px;
-    top: 45%;
+    left: 8px;
+    top: 55%;
     transform: translateY(-50%);
     width: 12px;
     color: #93b0d9;
@@ -83,7 +90,7 @@
 
 .eye-button {
     position: absolute;
-    right: -24px;
+    right: -24%;
     top: 50%;
     transform: translateY(-50%);
     border: none;
@@ -116,12 +123,14 @@
     text-align: left;
     display: flex;
     align-items: center;
-    gap: px;
+
+    margin-top: 10px;
 }
 
 .remember-text {
     font-size: 13px;
     font-weight: bold;
+
 }
 
 .forget-text {
@@ -141,30 +150,39 @@
 .signin-button {
     background-color: #001B4D;
     width: 260px;
-    margin-top: 30px;
-    margin-left: -36PX;
+    margin-top: 60px;
+    margin-left: -200PX;
 }
 
 .support-container {
-
-
     display: flex;
     align-items: center;
-    margin-left: 50px;
-    gap: 5px;
+
+
+    padding-top: 20px;
+    padding-left: -15px;
+
+    gap: 50px;
+}
+
+.TEXT {
+    color: #8e8c8c;
+    font-weight: bold
 }
 
 .support-link {
     color: rgb(225, 49, 49);
     font-weight: bold;
-    font-size: 12px;
-    padding-top: 10px;
+    font-size: 13px;
+
 
 }
 
 body {
     margin: 0;
     padding: 0;
+    min-width: 215vh;
+
 }
 
 .container {

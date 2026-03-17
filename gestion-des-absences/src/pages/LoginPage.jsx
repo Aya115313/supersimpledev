@@ -20,7 +20,7 @@ export function LoginPage() {
                 </div>
                 <p className='text'>PASSWORD</p>
                 <div className="input-wrapper">
-                    <input type={showPassword ? 'text' : 'password'} />
+                    <input type={showPassword ? 'text' : 'password'} className='input-text' />
                     <span>
                         <img src="/images/lock.png" className="lock-icon" />
                         <button type="button" className='eye-button' onClick={togglePassword}>
@@ -45,7 +45,7 @@ export function LoginPage() {
                     Sign in
                 </button>
                 <div className='support-container'>
-                    <p className='text'>Technical issues ? </p>
+                    <p className='TEXT'>Technical issues ? </p>
                     <a href="mailto:support@example.com" className="support-link">Contact Support</a>
 
                 </div>
