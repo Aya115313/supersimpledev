@@ -3,6 +3,8 @@ import { useState } from "react";
 import { formatMoney } from "../../Utils/money";
 export function Product({ product, loadCart }) {
     const [quantity, setQuantity] = useState(1);
+    const [showAddedMessage, setShowAddedMessage] = useState(false);
+
     const AddToCart = async () => {
         await axios.post('/api/cart-items', {
             productId: product.id,
@@ -10,6 +12,11 @@ export function Product({ product, loadCart }) {
 
         });
         await loadCart();// update the page
+        setShowAddedMessage(true);
+
+        setTimeout(() => {
+            setShowAddedMessage(false);
+        }, 2000);
     }
     const selectQuantity = (event) => {
         const quantitySelected = Number(event.target.value);
@@ -58,7 +65,7 @@ export function Product({ product, loadCart }) {
 
             <div className="product-spacer"></div>
 
-            <div className="added-to-cart">
+            <div className="added-to-cart" style={{ opacity: showAddedMessage ? 1 : 0 }}>
                 <img src="images/icons/checkmark.png" />
                 Added
             </div>
