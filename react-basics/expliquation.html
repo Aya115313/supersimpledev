@@ -125,6 +125,25 @@ it('name of test', function)
 to run test we do npx vitest and it will search all the file end with(.test.js)and run all the tests inside
 
 describe = groups tests together(test suite)
+
+integration tet = test multiple units of code working together
+
+
+when test function we run and check result
+when test component we render again
+
+(npm install --save-dev @testing-library/react@16.3.0 @testing-library/jest-dom@6.6.3 @testing-library/user-event@14.6.1 jsdom@26.1.0) Install Packages for Integration Tests
+
+import { render } from '@testing-library/react'; = renders a component in a fake web page specific  for testing
+
+mock =create a fake version of this function
+
+vi.fn()= creates a fake function that does not do anything
+
+screen = check the fake web page(expect(screen.getByText('Black and Gray Athletic Cotton Socks - 6 Pairs')).toBeInTheDocument()
+    )
+
+    screen.getByTestId('product-image') = we use it to test if image existe (in img we put class (data-testid = 'product-image'))
 -->
 
 
