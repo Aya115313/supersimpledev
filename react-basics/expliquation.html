@@ -144,6 +144,11 @@ screen = check the fake web page(expect(screen.getByText('Black and Gray Athleti
     )
 
     screen.getByTestId('product-image') = we use it to test if image existe (in img we put class (data-testid = 'product-image'))
+
+we have package (userEvent ) = use to similar user intercations like clicking button 
+screen.getAllByTestId('add-to-cart-button') // this get the  add to cart button from screen  
+
+vi.mock('axios') = create fake axios do nothing (will not contacting the backend)
 -->
 
 
